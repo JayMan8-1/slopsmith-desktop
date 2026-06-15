@@ -61,20 +61,6 @@ this software.
 - **Notice text:**
   [`src/audio/third_party/RTNeural/LICENSE`](src/audio/third_party/RTNeural/LICENSE).
 
-## REMOVED_THIRD_PARTY (rscli)
-
-- **Project:** https://github.com/byrongamatos/REMOVED_THIRD_PARTY (fork
-  of https://github.com/iminashi/REMOVED_THIRD_PARTY)
-- **License:** MIT
-- **Use:** Built from a pinned upstream commit at packaging time (see
-  the `external.removed_external_block` block in
-  [`.build-config.json`](.build-config.json) and
-  [`scripts/removed-rscli-build.sh`](scripts/removed-rscli-build.sh)); the resulting
-  `rscli` binary ships under `resources/bin/`.
-- **Notice text:** Carried in the upstream repository's `LICENSE`
-  file at the pinned commit; redistributed alongside the built binary
-  in release packages.
-
 ## FluidSynth
 
 - **Project:** https://www.fluidsynth.org / https://github.com/FluidSynth/fluidsynth
@@ -126,8 +112,8 @@ this software.
 - **Project:** https://github.com/vgmstream/vgmstream
 - **License:** ISC-style permissive (see upstream
   [`COPYING`](https://github.com/vgmstream/vgmstream/blob/master/COPYING)).
-- **Use:** Required by the embedded Slopsmith server for Rocksmith
-  `.wem` → `.wav` decoding. Bundled into `resources/bin/` on all
+- **Use:** Required by the embedded Slopsmith server for WEM audio
+  decoding. Bundled into `resources/bin/` on all platforms by
   platforms by
   [`scripts/bundle-binaries.sh`](scripts/bundle-binaries.sh): copied
   from the build host's `$PATH` when available, or downloaded from the
@@ -162,16 +148,6 @@ this software.
   `resources/python/` so the embedded Slopsmith server can run
   without a system Python install.
 - **Notice text:** Distributed with the standalone Python build.
-
-## .NET Runtime (rscli host)
-
-- **Project:** https://github.com/dotnet/runtime
-- **License:** MIT
-- **Use:** The `rscli` tool is published as a self-contained .NET
-  application; the .NET runtime files travel with it under
-  `resources/bin/`.
-- **Notice text:** Bundled by `dotnet publish` alongside the binary
-  (`THIRD-PARTY-NOTICES.TXT`, `LICENSE.TXT`).
 
 ## Node.js modules (runtime dependencies)
 

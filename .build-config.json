@@ -8,10 +8,6 @@
     "ubuntu": "22.04"
   },
   "external": {
-    "removed_external_block": {
-      "repo": "byrongamatos/REMOVED_THIRD_PARTY",
-      "commit": "73a42e71643fc27c2d280cf577cb291e9b91c59a"
-    },
     "fluidsynth_windows": {
       "version": "v2.5.4",
       "url": "https://github.com/FluidSynth/fluidsynth/releases/download/v2.5.4/fluidsynth-v2.5.4-win10-x64-cpp11.zip"

@@ -244,8 +244,8 @@ function getDLCDir(): string {
     // Common default locations
     const home = process.env.HOME || process.env.USERPROFILE || '';
     const candidates = [
-        path.join(home, '.local', 'share', 'Steam', 'steamapps', 'common', 'Rocksmith2014', 'dlc'),
-        path.join(home, 'Music', 'Rocksmith CDLC'),
+        path.join(home, 'Music', 'Slopsmith'),
+        path.join(home, 'Documents', 'Slopsmith'),
     ];
     for (const dir of candidates) {
         if (fs.existsSync(dir)) return dir;
@@ -338,9 +338,6 @@ export async function startPython(): Promise<void> {
         XDG_CACHE_HOME: cacheBase,
         TORCH_HOME: process.env.TORCH_HOME || path.join(cacheBase, 'torch'),
         HF_HOME: process.env.HF_HOME || path.join(cacheBase, 'huggingface'),
-        REMOVED: app.isPackaged
-            ? path.join(process.resourcesPath, 'bin', 'rscli', process.platform === 'win32' ? 'RsCli.exe' : 'RsCli')
-            : path.join(__dirname, '..', '..', 'resources', 'bin', 'rscli', process.platform === 'win32' ? 'RsCli.exe' : 'RsCli'),
         RESOURCESPATH: app.isPackaged
             ? process.resourcesPath
             : path.join(__dirname, '..', '..', 'resources'),

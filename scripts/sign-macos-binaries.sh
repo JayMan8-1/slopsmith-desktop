@@ -84,19 +84,6 @@ if [[ -d "$PY_RUNTIME" ]]; then
     done < <(find "$PY_RUNTIME/lib" -type f \( -name '*.so' -o -name '*.dylib' \) -print0 2>/dev/null || true)
 fi
 
-# 3. RsCli (.NET self-contained publish). removed-rscli-build.sh writes the
-#    output to removed/, so the bundle is nested rather than
-#    living at resources/rscli/. The maxdepth-1 loop above doesn't recurse
-#    into it, so iterate the rscli tree explicitly here. Skip the top-
-#    level dispatcher binary (already covered by the bin loop above) by
-#    starting at the rscli/ directory.
-RSCLI_DIR="$PROJECT_DIR/removed"
-if [[ -d "$RSCLI_DIR" ]]; then
-    while IFS= read -r -d '' f; do
-        sign_one "$f"
-    done < <(find "$RSCLI_DIR" -type f \( -perm -u+x -o -name '*.dylib' -o -name '*.so' \) -print0)
-fi
-
 echo "[sign-macos] done"
 
 # Spot-check a couple of binaries so a botched sign call fails the

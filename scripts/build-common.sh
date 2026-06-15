@@ -270,7 +270,7 @@ install_npm_deps() {
 }
 
 build_native_addons() {
-    echo_step "Building native addons (audio engine + RsCli)"
+    echo_step "Building native addons (audio engine)"
     npm run build:native
     echo_summary "Native addons built"
     echo ""
@@ -467,10 +467,9 @@ package_application() {
     # chain `build:native && bundle && build:ts && electron-builder`,
     # but build-common.sh's main() has already run all three of those
     # explicitly. Going through `npm run dist:*` would re-run them, which
-    # on macOS is actively destructive: build:native rebuilds RsCli into
-    # removed/ and overwrites the codesigned versions
-    # produced by sign-macos-binaries.sh, so notarization sees unsigned
-    # nested binaries and rejects the bundle.
+    # on macOS is actively destructive: build:native rebuilds native addons
+    # and overwrites the codesigned versions produced by sign-macos-binaries.sh,
+    # so notarization sees unsigned nested binaries and rejects the bundle.
     #
     # `--publish never` is required: on a tag push electron-builder
     # defaults to auto-publishing to GitHub Releases and then errors out
@@ -572,9 +571,6 @@ main() {
 validate_environment
 install_system_deps
 install_npm_deps
-# clone_slopsmith must precede build_native_addons: removed-rscli-build.sh
-# (run by build_native_addons) compiles RsCli from the slopsmith
-# repo's rscli/ source and needs $SLOPSMITH_DIR already exported.
 clone_slopsmith
 build_native_addons
 bundle_slopsmith
